@@ -33,4 +33,16 @@ export const api = {
   verify: () => req("/合缝"),
   events: () => req("/事记"),
   health: () => req("/健康"),
+  pickPreview: (policy, headId) => {
+    const qs = new URLSearchParams();
+    if (policy) qs.set("policy", policy);
+    if (headId) qs.set("head_id", headId);
+    const q = qs.toString();
+    return req(`/取笔/旁读${q ? `?${q}` : ""}`);
+  },
+  pickNext: (headId) =>
+    req("/取笔/试验", { method: "POST", body: JSON.stringify({ head_id: headId }) }),
+  pickConfirm: (token) => req(`/取笔/${encodeURIComponent(token)}/确认`, { method: "POST" }),
+  pickAbort: (token) => req(`/取笔/${encodeURIComponent(token)}/杀会话`, { method: "POST" }),
+  pickSessions: () => req("/取笔/会话"),
 };

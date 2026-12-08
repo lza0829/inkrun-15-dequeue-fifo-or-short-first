@@ -17,11 +17,17 @@ class PolicyBody(BaseModel):
     jam_fate: str = "卡纸挂起"
     cancel_releases: bool = True
     requeue_front: bool = False
+    # 缺省 None：旧页面不带该字段时保留库内现口档，不静默重置
+    pick_policy: str | None = None
 
 
 class JamBody(BaseModel):
     jammed: bool
     note: str = ""
+
+
+class PickBody(BaseModel):
+    head_id: str
 
 
 @router.get("/机头")
@@ -51,7 +57,10 @@ def api_policy():
 
 @router.put("/策略")
 def api_save_policy(body: PolicyBody):
-    return spool.save_policy(body.model_dump())
+    try:
+        return spool.save_policy(body.model_dump())
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
 
 
 @router.post("/作业")
@@ -97,6 +106,43 @@ def api_requeue(job_id: int):
 @router.post("/纸道/卡纸")
 def api_jam(body: JamBody):
     return spool.set_jam(body.jammed, body.note)
+
+
+@router.get("/取笔/旁读")
+def api_pick_preview(policy: str | None = None, head_id: str | None = None):
+    try:
+        return spool.pick_preview(policy, head_id)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@router.post("/取笔/试验")
+def api_pick_next(body: PickBody):
+    try:
+        return spool.pick_next(body.head_id)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@router.post("/取笔/{token}/确认")
+def api_pick_confirm(token: str):
+    try:
+        return spool.confirm_pick(token)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@router.post("/取笔/{token}/杀会话")
+def api_pick_abort(token: str):
+    try:
+        return spool.abort_pick(token)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@router.get("/取笔/会话")
+def api_pick_sessions():
+    return spool.list_pick_sessions()
 
 
 @router.get("/合缝")

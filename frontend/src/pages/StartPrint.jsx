@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 
 export default function StartPrint() {
@@ -49,6 +50,8 @@ export default function StartPrint() {
       <h2>开打手</h2>
       <p className="lead">
         当前独占模式：{policy ? policy.exclusive_mode : "…"}。开打会占住机头，收口才释放。
+        下一笔该取谁由旁边的 <Link to="/pick">挑活口</Link> 决定（当前口档：
+        {policy ? policy.pick_policy : "…"}），挑活只选笔、不重排队列位次。
       </p>
       <div className="panel">
         <h3 style={{ marginTop: 0, fontFamily: "var(--display)" }}>可开打</h3>

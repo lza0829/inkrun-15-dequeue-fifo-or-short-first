@@ -3,6 +3,7 @@ import Heads from "./pages/Heads";
 import Spool from "./pages/Spool";
 import Locks from "./pages/Locks";
 import StartPrint from "./pages/StartPrint";
+import Pick from "./pages/Pick";
 import Jam from "./pages/Jam";
 import Cancel from "./pages/Cancel";
 import Requeue from "./pages/Requeue";
@@ -17,6 +18,7 @@ const NAV = [
   ["/spool", "假脱机列"],
   ["/locks", "独占闩"],
   ["/start", "开打手"],
+  ["/pick", "挑活口"],
   ["/jam", "卡纸灯"],
   ["/cancel", "取消栏"],
   ["/requeue", "重排队"],
@@ -49,6 +51,7 @@ export default function App() {
             <Route path="/spool" element={<Spool />} />
             <Route path="/locks" element={<Locks />} />
             <Route path="/start" element={<StartPrint />} />
+            <Route path="/pick" element={<Pick />} />
             <Route path="/jam" element={<Jam />} />
             <Route path="/cancel" element={<Cancel />} />
             <Route path="/requeue" element={<Requeue />} />
